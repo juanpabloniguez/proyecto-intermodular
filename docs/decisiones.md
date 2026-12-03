@@ -11,6 +11,7 @@
 - Se evitará reproducir textos extensos o contenido protegido del reglamento.
 - Se mantendrá una separación básica entre interfaz, lógica de negocio y acceso a datos.
 - El identificador Android será `com.juanpabloniguez.oldworldcompanion`.
+- Se fija Android Gradle Plugin en 9.1.1 y Gradle Wrapper en 9.5.0 para cumplir los mínimos requeridos por Flutter.
 - El proyecto base se generó con Flutter estable 3.47.8 en `C:\src\flutter`; el SDK de Android está disponible para las pruebas.
 - Se usará `sqflite` para acceder a SQLite desde Flutter.
 - La primera estructura de interfaz seguirá `Pantallas.md`: menú con seis destinos, navegación interior con retorno al menú y cinco apariencias (`Reikland`, `Middenland`, `Stirland`, `Nuln` y `Talabecland`).
@@ -26,19 +27,23 @@
 - El botón Reiniciar de Resultados de Combate devuelve a cero todos los bonos de ambos bandos.
 - Un empate se mostrará como `Empate` y no calculará Liderazgo.
 - Los rangos de Liderazgo se mostrarán como Cede Terreno (`tirada + diferencia ≤ Liderazgo`), Retirada en Buen Orden (supera ese límite sin superar el Liderazgo) y Huida (tirada natural superior al Liderazgo), siempre limitados a resultados naturales entre 2 y 12.
+- Un mago puede conocer uno o varios saberes y seleccionar conjuros de cada saber conocido.
+- El catálogo de magos usa IDs estables para facciones, saberes y conjuros; Enanos queda excluido del catálogo de facciones por indicación del usuario.
+- Gran Catay accede a Magia de Batalla, Elementalismo, Ilusionismo y Alta Magia; Coronas Renegadas accede a Magia de Batalla, Demonología, Magia Oscura, Elementalismo, Ilusionismo y Nigromancia.
+- La base SQLite pasa a versión 2 con tablas normalizadas para facciones, saberes, conjuros, accesos, magos, saberes conocidos y conjuros seleccionados; las claves foráneas mantienen la consistencia.
+- Los nombres ingleses de conjuros son canónicos. Las traducciones españolas dudosas se dejan vacías y la interfaz debe usar el inglés como fallback hasta verificarlas.
+- La ficha de mago permite seleccionar varios saberes disponibles para su facción y marca individualmente los conjuros elegidos; al editar, se restauran las elecciones guardadas y no se restringen por nivel.
 
 ## Pendientes
 
 - La propuesta indica que el gestor de partidas queda fuera del MVP, pero el diseño lo incluye dentro de «Fases, recordatorios y partidas guardadas». Se adopta el diseño, pero conviene confirmar y documentar esta decisión con el tutor si procede.
-- No se ha elegido la biblioteca concreta de Flutter para acceder a SQLite.
-- No se han definido el esquema completo de tablas, claves, relaciones ni estrategia de migraciones de SQLite.
 - No se han especificado las fórmulas, límites y casos especiales exactos del resto de calculadoras.
 - No se han definido los valores predeterminados de puntos de victoria.
 - No se han definido las fases ni los pasos predeterminados concretos de la checklist.
-- No se ha decidido si un hechizo puede pertenecer a más de un saber ni el catálogo inicial de saberes y hechizos.
+- Queda pendiente verificar las traducciones españolas dudosas de los nombres de conjuros antes de incorporarlas al catálogo.
 - No se han detallado las pantallas, componentes visuales, navegación final ni criterios de accesibilidad.
 - No se ha definido la estrategia concreta de pruebas automatizadas y manuales.
 - No se han fijado versiones de Flutter, Dart, Android SDK ni versión mínima de Android.
 - No se ha concretado el formato de la fecha de las partidas ni si se podrá editar o eliminar información guardada.
 - No se han definido las licencias concretas de las dependencias ni el contenido propio que se utilizará para los datos de referencia.
-- La lógica y la interfaz de Impactar/Herir, incluyendo Combate y Disparo, y la pantalla de Resultados de Combate están implementadas y probadas; la lógica del resto de calculadoras, la persistencia de preferencias, los formularios de magos y recordatorios, y el bloqueo del modo Juego se incorporarán en pasos posteriores.
+- La lógica y la interfaz de Impactar/Herir, incluyendo Combate y Disparo, y la pantalla de Resultados de Combate están implementadas y probadas. La base de datos v2, el catálogo inicial y el CRUD de magos con saberes y conjuros están conectados y cubiertos con pruebas de widget. La lógica del resto de calculadoras, la persistencia de preferencias, los formularios de recordatorios y el bloqueo del modo Juego se incorporarán en pasos posteriores.

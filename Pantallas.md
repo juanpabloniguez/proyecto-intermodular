@@ -56,7 +56,7 @@ En el momento de documentarlo existen \*\*31 pantallas/estados principales, 14 p
 
 | Impactar/Herir | Dos vistas con valores, reglas y resultados de ejemplo | Edición numérica y cálculo reactivo |
 
-| Magos | Lista, alta, edición, confirmación de borrado, estado vacío y siete casillas | Edición, guardado, borrado y persistencia; catálogo de conocimientos y conjuros |
+| Magos | Lista, alta, edición, confirmación de borrado, estado vacío y casillas por conjuro | Edición, guardado, borrado y persistencia; catálogo de conocimientos y conjuros |
 
 | Fases | Plan libre, formularios de recordatorios, estados pendientes y completados de Juego | Casillas individuales, bloqueo real, recordatorios editables y reinicio del ciclo |
 
@@ -414,7 +414,7 @@ Ejemplo visible: \*\*F 3 / R 4 → 5+\*\*. No inventar resultados 3+ o 2+ para F
 
 
 
-La herramienta permite \*\*crear, modificar, guardar y borrar magos\*\*. Mostrar la lista de fichas y una acción \*\*Crear mago\*\*. Cada ficha presenta nombre, facción, nivel, conocimiento, conjuros seleccionados y acciones \*\*Modificar\*\* / \*\*Borrar\*\*.
+La herramienta permite \*\*crear, modificar, guardar y borrar magos\*\*. Mostrar la lista de fichas y una acción \*\*Crear mago\*\*. Cada ficha presenta nombre, facción, nivel, uno o varios conocimientos, conjuros seleccionados y acciones \*\*Modificar\*\* / \*\*Borrar\*\*.
 
 
 
@@ -438,11 +438,11 @@ Ejemplo de diseño, no contenido obligatorio inicial:
 
 
 
-Campos: \*\*Nombre\*\*, \*\*Facción\*\*, \*\*Nivel\*\*, \*\*Conocimiento\*\*. Nombre y facción ocupan filas completas; nivel y conocimiento comparten una fila. Debajo, lista con \*\*exactamente siete conjuros\*\* del conocimiento, cada uno con una casilla independiente.
+Campos: \*\*Nombre\*\*, \*\*Facción\*\*, \*\*Nivel\*\* y uno o varios \*\*Conocimientos\*\* disponibles para la facción. Nombre y facción ocupan filas completas; nivel y conocimientos se organizan en controles adaptados a móvil. Para cada conocimiento seleccionado se muestran sus conjuros con una casilla independiente: siete en los saberes básicos y el número de entradas definido en cada saber específico.
 
 
 
-El diseño usa nombres temporales: \*\*Conjuro identificativo\*\* y \*\*Conjuro 1\*\* a \*\*Conjuro 6\*\*. No se han definido los siete nombres reales por conocimiento, un catálogo completo de facciones ni los niveles admitidos.
+El catálogo inicial se carga desde SQLite con facciones, saberes, conjuros y sus relaciones de acceso. Los saberes básicos tienen un conjuro identificativo y seis conjuros numerados; los específicos conservan sus listas de tres o cuatro entradas. Los nombres ingleses de los conjuros son canónicos y se usa una traducción española solo cuando está verificada; en otro caso se muestra el inglés.
 
 
 
@@ -928,11 +928,19 @@ Guardar magos debe producir datos reales recuperables según la política de alm
 
 | Valores de tirada | HA atacante/defensor, F atacante, R defensor, tipo de calculadora |
 
-| Mago | id, nombre, facción, nivel, conocimientoId, ids de conjuros seleccionados |
+| Mago | id, nombre, factionId, nivel (1–4) |
 
-| Conocimiento | id, nombre, exactamente siete definiciones de conjuro |
+| Conocimiento del mago | wizardId, loreId; relación varios-a-varios entre magos y saberes |
 
-| Conjuro | id, nombre y, opcionalmente, índice 0–6 |
+| Facción | id estable y nombre visible |
+
+| Saber | id estable, nombre inglés, nombre español y tipo (básico/específico) |
+
+| Acceso a saber | factionId, loreId; relación varios-a-varios entre facciones y saberes |
+
+| Conjuro | id estable, loreId, nombre inglés, nombre español opcional, orden e indicador de identificativo |
+
+| Conjuro seleccionado | wizardId, loreId, spellId; solo permite elegir conjuros de saberes conocidos |
 
 | Definición de fase | id, nombre, orden y definiciones de subfase |
 
@@ -1012,7 +1020,7 @@ No guardar un total y su desglose como dos fuentes independientes que puedan div
 
 | F 5 contra R 3 | Pendiente; no mostrar un objetivo inventado |
 
-| Guardar y editar un mago | Misma ficha e identidad, siete casillas correspondientes al conocimiento |
+| Guardar y editar un mago | Misma ficha e identidad, saberes seleccionados y conjuros restaurados; siete conjuros en saberes básicos y los definidos en cada saber específico |
 
 | Cancelar borrado | El mago permanece |
 
